@@ -79,10 +79,10 @@ export const ProjectionView: React.FC<ProjectionViewProps> = ({
       {/* Header & Mode Switch */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-white p-5">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-bold text-[#141517]">
-            <TrendingUp className="h-5 w-5 text-[#141517]" /> Revenue projection engine
+          <h2 className="flex items-center gap-2 text-lg font-bold text-[#1E2633]">
+            <TrendingUp className="h-5 w-5 text-[#1E2633]" /> Revenue projection engine
           </h2>
-          <p className="mt-0.5 text-xs text-[#6E6C65]">
+          <p className="mt-0.5 text-xs text-[#64748B]">
             Forecasts month-end booked revenue vs. actual cash collected from active pipeline, scheduled calls, and unpaid balances.
           </p>
         </div>
@@ -93,14 +93,14 @@ export const ProjectionView: React.FC<ProjectionViewProps> = ({
               <CheckCircle2 className="h-3.5 w-3.5" /> Saved
             </span>
           )}
-          <div className="inline-flex rounded-full bg-[#ECE9E0] p-1 text-xs">
+          <div className="inline-flex rounded-full bg-[#E6ECF5] p-1 text-xs">
             <button
               type="button"
               onClick={() => persistSettings({ ...draft, mode: 'historical' })}
               className={`rounded-full px-4 py-1.5 font-semibold transition-colors ${
                 draft.mode === 'historical'
-                  ? 'bg-[#141517] text-white'
-                  : 'text-[#5A5851] hover:text-[#141517]'
+                  ? 'bg-[#1E2633] text-white'
+                  : 'text-[#475569] hover:text-[#1E2633]'
               }`}
             >
               Historical rates
@@ -110,8 +110,8 @@ export const ProjectionView: React.FC<ProjectionViewProps> = ({
               onClick={() => persistSettings({ ...draft, mode: 'manual' })}
               className={`rounded-full px-4 py-1.5 font-semibold transition-colors ${
                 draft.mode === 'manual'
-                  ? 'bg-[#F1B4DF] text-[#141517]'
-                  : 'text-[#5A5851] hover:text-[#141517]'
+                  ? 'bg-[#DBEAFE] text-[#1E2633]'
+                  : 'text-[#475569] hover:text-[#1E2633]'
               }`}
             >
               Manual assumptions
@@ -428,34 +428,34 @@ export const ProjectionView: React.FC<ProjectionViewProps> = ({
           const isExpected = sc.key === 'expected';
           const isBest = sc.key === 'best';
           const cardBg = isExpected
-            ? 'bg-[#F1B4DF]'
+            ? 'bg-[#DBEAFE]'
             : isBest
-              ? 'bg-[#AEC574]'
-              : 'bg-[#F2CE5B]';
+              ? 'bg-[#D1FAE5]'
+              : 'bg-[#E0F2FE]';
           return (
             <div
               key={sc.key}
-              className={`rounded-[24px] p-5 text-[#141517] ${cardBg}`}
+              className={`rounded-[24px] p-5 text-[#1E2633] ${cardBg}`}
             >
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#141517] px-3 py-1 text-xs font-bold text-white">
-                  <Sparkles className="h-3.5 w-3.5 text-[#F2CE5B]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1E2633] px-3 py-1 text-xs font-bold text-white">
+                  <Sparkles className="h-3.5 w-3.5 text-[#E0F2FE]" />
                   {sc.label}
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-[#141517]/75">
+                <span className="font-mono text-[11px] font-semibold text-[#1E2633]/75">
                   {sc.showRatePct.toFixed(0)}% Show · {sc.offerRatePct.toFixed(0)}% Offer · {sc.closeRatePct.toFixed(0)}% Close
                 </span>
               </div>
 
               <div className="mt-4 border-b border-black/10 pb-4">
-                <p className="text-xs font-semibold text-[#141517]/70">
+                <p className="text-xs font-semibold text-[#1E2633]/70">
                   Projected month-end net cash
                 </p>
                 <div className="mt-1 flex items-baseline justify-between">
-                  <span className="tabular-nums text-3xl font-extrabold text-[#141517]">
+                  <span className="tabular-nums text-3xl font-extrabold text-[#1E2633]">
                     {formatMoney(sc.projectedMonthEndRevenue)}
                   </span>
-                  <span className="rounded-full bg-white/80 px-2.5 py-0.5 tabular-nums text-xs font-bold text-[#141517]">
+                  <span className="rounded-full bg-white/80 px-2.5 py-0.5 tabular-nums text-xs font-bold text-[#1E2633]">
                     {formatPct(sc.projectedGoalCompletionPct)} goal
                   </span>
                 </div>
@@ -463,37 +463,37 @@ export const ProjectionView: React.FC<ProjectionViewProps> = ({
 
               <dl className="mt-4 space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <dt className="text-[#141517]/75">Projected total sales</dt>
+                  <dt className="text-[#1E2633]/75">Projected total sales</dt>
                   <dd className="tabular-nums font-bold">
                     {sc.projectedTotalSales} (+{sc.projectedAdditionalSales})
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#141517]/75">Projected booked value</dt>
+                  <dt className="text-[#1E2633]/75">Projected booked value</dt>
                   <dd className="tabular-nums font-bold">
                     {formatMoney(sc.projectedBookedDealValue)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#141517]/75">Projected cash collected</dt>
+                  <dt className="text-[#1E2633]/75">Projected cash collected</dt>
                   <dd className="tabular-nums font-bold">
                     {formatMoney(sc.projectedCashCollected)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#141517]/75">Projected net revenue</dt>
+                  <dt className="text-[#1E2633]/75">Projected net revenue</dt>
                   <dd className="tabular-nums font-bold">
                     {formatMoney(sc.projectedNetRevenue)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#141517]/75">Projected commissions</dt>
+                  <dt className="text-[#1E2633]/75">Projected commissions</dt>
                   <dd className="tabular-nums font-semibold">
                     {formatMoney(sc.projectedCommissionPayout)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#141517]/75">Collection rate</dt>
+                  <dt className="text-[#1E2633]/75">Collection rate</dt>
                   <dd className="tabular-nums font-semibold">{sc.collectionRatePct.toFixed(1)}%</dd>
                 </div>
               </dl>

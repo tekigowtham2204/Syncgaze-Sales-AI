@@ -230,16 +230,16 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
   return (
     <div className="space-y-4 pb-8">
       {/* Compact Top Control Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-[#ECE9E0] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-[#E6ECF5] p-3">
         <div className="flex flex-1 flex-wrap items-center gap-2">
           <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6E6C65]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter prospects..."
-              className="w-full rounded-full bg-white py-2 pr-3 pl-9 text-xs text-[#141517] placeholder:text-[#7B7870] focus:outline-none"
+              className="w-full rounded-full bg-white py-2 pr-3 pl-9 text-xs text-[#1E2633] placeholder:text-[#64748B] focus:outline-none"
             />
           </div>
 
@@ -247,7 +247,7 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
             value={offerFilter}
             onChange={(e) => setOfferFilter(e.target.value)}
             aria-label="Filter by recommended offer"
-            className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#141517] focus:outline-none"
+            className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#1E2633] focus:outline-none"
           >
             <option value="all">All offers</option>
             <option value="SyncGaze Workspace Suite">Workspace Suite</option>
@@ -259,7 +259,7 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
             value={minScore}
             onChange={(e) => setMinScore(Number(e.target.value))}
             aria-label="Filter by minimum fit score"
-            className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#141517] focus:outline-none"
+            className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#1E2633] focus:outline-none"
           >
             <option value={0}>Any score</option>
             <option value={60}>Score 60+</option>
@@ -273,8 +273,8 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
             onClick={() => setActivePanel((p) => (p === 'url' ? 'none' : 'url'))}
             className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
               activePanel === 'url'
-                ? 'bg-[#141517] text-white'
-                : 'bg-white text-[#141517] hover:bg-[#F6F4EE]'
+                ? 'bg-[#1E2633] text-white'
+                : 'bg-white text-[#1E2633] hover:bg-[#F3F6FB]'
             }`}
           >
             <Globe className="h-3.5 w-3.5" />
@@ -286,11 +286,11 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
             onClick={() => setActivePanel((p) => (p === 'discover' ? 'none' : 'discover'))}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
               activePanel === 'discover'
-                ? 'bg-[#F1B4DF] text-[#141517]'
-                : 'bg-[#141517] text-white hover:bg-black'
+                ? 'bg-[#1E2633] text-white'
+                : 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]'
             }`}
           >
-            <Compass className="h-3.5 w-3.5 text-[#F2CE5B]" />
+            <Compass className="h-3.5 w-3.5" />
             Discover leads
           </button>
         </div>
@@ -547,14 +547,14 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
 
       {/* Clean Prospect Table */}
       <div className="overflow-hidden rounded-[24px] bg-white">
-        <div className="flex items-center justify-between border-b border-[#F6F4EE] px-5 py-3 text-xs text-[#6E6C65]">
+        <div className="flex items-center justify-between border-b border-[#F3F6FB] px-5 py-3 text-xs text-[#64748B]">
           <span>
-            <strong className="text-[#141517]">{filteredProspects.length}</strong> prospects · Click any company to open its contact card
+            <strong className="text-[#1E2633]">{filteredProspects.length}</strong> prospects · Click any company to open its contact card
           </span>
           <button
             type="button"
             onClick={onOpenKanban}
-            className="font-semibold text-[#141517] hover:underline"
+            className="font-semibold text-[#1E2633] hover:underline"
           >
             Open pipeline →
           </button>
@@ -562,7 +562,7 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] border-collapse text-left text-xs">
-            <thead className="border-b border-[#ECE9E0] bg-[#FAF9F5] text-[#6E6C65]">
+            <thead className="border-b border-[#E6ECF5] bg-[#FAF9F5] text-[#64748B]">
               <tr>
                 <th className="w-10 px-3 py-3">
                   <input
@@ -604,7 +604,7 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
                     <tr
                       key={p.id}
                       onClick={() => setActiveProspect(p)}
-                      className="cursor-pointer transition-colors hover:bg-[#F6F4EE]/80"
+                      className="cursor-pointer transition-colors hover:bg-[#F3F6FB]/80"
                     >
                       <td className="px-3 py-3.5" onClick={(e) => e.stopPropagation()}>
                         <input
@@ -619,21 +619,21 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
                       <td className="px-3.5 py-3.5">
                         <div className="flex items-start gap-2.5">
                           <span
-                            className={`mt-0.5 inline-flex h-7 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold text-[#141517] ${
+                            className={`mt-0.5 inline-flex h-7 w-9 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold text-[#1E2633] ${
                               p.fit_score >= 80
-                                ? 'bg-[#AEC574]'
+                                ? 'bg-[#D1FAE5]'
                                 : p.fit_score >= 60
-                                  ? 'bg-[#F2CE5B]'
-                                  : 'bg-[#ECE9E0]'
+                                  ? 'bg-[#E0F2FE]'
+                                  : 'bg-[#E6ECF5]'
                             }`}
                           >
                             {p.fit_score}
                           </span>
                           <div>
-                            <div className="text-sm font-bold text-[#141517]">
+                            <div className="text-sm font-bold text-[#1E2633]">
                               {p.company_name}
                             </div>
-                            <div className="mt-0.5 text-[11px] text-[#6E6C65]">
+                            <div className="mt-0.5 text-[11px] text-[#64748B]">
                               {p.city || 'India'} · {p.domain}
                             </div>
                           </div>
@@ -687,7 +687,7 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
                                 if (linked) onOpenLead(linked);
                                 else setActiveProspect(p);
                               }}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#AEC574] px-3 py-1.5 text-[11px] font-semibold text-[#141517] hover:opacity-90"
+                              className="inline-flex items-center gap-1 rounded-full bg-[#D1FAE5] px-3 py-1.5 text-[11px] font-semibold text-[#1E2633] hover:opacity-90"
                             >
                               <CheckCircle2 className="h-3.5 w-3.5" /> In pipeline
                             </button>
@@ -709,9 +709,9 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
                                   setPushingId(null);
                                 }
                               }}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#141517] px-3.5 py-1.5 text-[11px] font-semibold text-white hover:bg-black disabled:opacity-50"
+                              className="inline-flex items-center gap-1 rounded-full bg-[#2563EB] px-3.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-50"
                             >
-                              <Send className="h-3 w-3 text-[#F2CE5B]" /> Add to pipeline
+                              <Send className="h-3 w-3" /> Add to pipeline
                             </button>
                           )}
                           <button
@@ -744,12 +744,12 @@ export const LeadFinderView: React.FC<LeadFinderViewProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-start justify-between bg-[#141517] px-6 py-4 text-white">
+            <div className="flex items-start justify-between bg-[#1E2633] px-6 py-4 text-white">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <Building2 className="h-5 w-5 text-[#F2CE5B]" />
+                  <Building2 className="h-5 w-5 text-[#E0F2FE]" />
                   <h3 className="text-lg font-bold">{activeProspect.company_name}</h3>
-                  <span className="rounded-full bg-[#AEC574] px-2.5 py-0.5 font-mono text-xs font-bold text-[#141517]">
+                  <span className="rounded-full bg-[#D1FAE5] px-2.5 py-0.5 font-mono text-xs font-bold text-[#1E2633]">
                     Fit {activeProspect.fit_score}/100
                   </span>
                 </div>

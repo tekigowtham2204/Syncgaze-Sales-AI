@@ -339,13 +339,13 @@ export const LeadModal: React.FC<LeadModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 sm:p-5 backdrop-blur-xs">
       <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#ECE9E0] bg-[#141517] px-6 py-4 text-white">
+        <div className="flex items-center justify-between border-b border-[#E6ECF5] bg-[#1E2633] px-6 py-4 text-white">
           <div>
             <div className="flex items-center gap-2.5">
               <h2 className="text-lg font-bold tracking-tight">
                 {isEdit ? lead?.lead_name : 'Add new lead'}
               </h2>
-              <span className="rounded-full bg-[#F1B4DF] px-3 py-0.5 text-xs font-bold text-[#141517]">
+              <span className="rounded-full bg-[#DBEAFE] px-3 py-0.5 text-xs font-bold text-[#1E2633]">
                 {pipelineStatus}
               </span>
             </div>
@@ -366,7 +366,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
         </div>
 
         {/* Live Telemetry Strip */}
-        <div className="grid grid-cols-2 gap-2 border-b border-[#ECE9E0] bg-[#F6F4EE] px-6 py-2.5 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2 border-b border-[#E6ECF5] bg-[#F3F6FB] px-6 py-2.5 sm:grid-cols-5">
           <div className="text-xs">
             <span className="text-slate-500">Speed to Lead: </span>
             <span className="font-mono font-semibold text-slate-900">{formatMinutes(speedToLead)}</span>
@@ -918,7 +918,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full bg-[#ECE9E0] px-4 py-2 text-xs font-semibold text-[#141517] hover:bg-[#E2DFD5]"
+              className="rounded-full bg-[#E6ECF5] px-4 py-2 text-xs font-semibold text-[#1E2633] hover:bg-[#DCE4F0]"
             >
               Cancel
             </button>
@@ -926,9 +926,9 @@ export const LeadModal: React.FC<LeadModalProps> = ({
               type="button"
               onClick={handleSubmit}
               disabled={saving || Boolean(duplicateMatch)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#141517] px-5 py-2 text-xs font-semibold text-white hover:bg-black disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-5 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-50"
             >
-              <CheckCircle2 className="h-4 w-4 text-[#AEC574]" />
+              <CheckCircle2 className="h-4 w-4" />
               {saving ? 'Saving...' : isEdit ? 'Save changes' : 'Create lead'}
             </button>
           </div>

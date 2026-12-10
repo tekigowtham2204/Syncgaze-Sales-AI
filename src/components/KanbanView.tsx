@@ -43,28 +43,28 @@ const STAGE_STYLES: Record<
   { dot: string; badge: string }
 > = {
   New: {
-    dot: 'bg-[#141517]',
-    badge: 'bg-white text-[#141517]',
+    dot: 'bg-[#1E2633]',
+    badge: 'bg-white text-[#1E2633]',
   },
   Proposal: {
-    dot: 'bg-[#6F95D8]',
-    badge: 'bg-[#B4CBEF] text-[#141517]',
+    dot: 'bg-[#3B82F6]',
+    badge: 'bg-[#E0E7FF] text-[#1E2633]',
   },
   Deposit: {
-    dot: 'bg-[#D9A71B]',
-    badge: 'bg-[#F2CE5B] text-[#141517]',
+    dot: 'bg-[#0284C7]',
+    badge: 'bg-[#E0F2FE] text-[#1E2633]',
   },
   'Follow-Up Ongoing': {
-    dot: 'bg-[#D275B8]',
-    badge: 'bg-[#F1B4DF] text-[#141517]',
+    dot: 'bg-[#2563EB]',
+    badge: 'bg-[#DBEAFE] text-[#1E2633]',
   },
   'Meeting Follow-Up': {
-    dot: 'bg-[#6F95D8]',
-    badge: 'bg-[#B4CBEF] text-[#141517]',
+    dot: 'bg-[#3B82F6]',
+    badge: 'bg-[#E0E7FF] text-[#1E2633]',
   },
   Won: {
-    dot: 'bg-[#6A8E2B]',
-    badge: 'bg-[#AEC574] text-[#141517]',
+    dot: 'bg-[#059669]',
+    badge: 'bg-[#D1FAE5] text-[#1E2633]',
   },
   Lost: {
     dot: 'bg-red-600',
@@ -128,26 +128,26 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
   return (
     <div className="flex h-full flex-col gap-4">
       {/* Action & Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-[#ECE9E0] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-[#E6ECF5] p-3">
         <div className="flex flex-1 flex-wrap items-center gap-2">
           <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6E6C65]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter pipeline leads..."
-              className="w-full rounded-full bg-white py-2 pr-3 pl-9 text-xs text-[#141517] placeholder:text-[#7B7870] focus:outline-none"
+              className="w-full rounded-full bg-white py-2 pr-3 pl-9 text-xs text-[#1E2633] placeholder:text-[#64748B] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Filter className="hidden h-3.5 w-3.5 text-[#6E6C65] sm:block" />
+            <Filter className="hidden h-3.5 w-3.5 text-[#64748B] sm:block" />
             <select
               value={setterFilter}
               onChange={(e) => setSetterFilter(e.target.value)}
               aria-label="Filter by setter"
-              className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#141517] focus:outline-none"
+              className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#1E2633] focus:outline-none"
             >
               <option value="all">All setters</option>
               {setters.map((s) => (
@@ -161,7 +161,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
               value={closerFilter}
               onChange={(e) => setCloserFilter(e.target.value)}
               aria-label="Filter by closer"
-              className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#141517] focus:outline-none"
+              className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#1E2633] focus:outline-none"
             >
               <option value="all">All closers</option>
               {closers.map((c) => (
@@ -175,7 +175,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
               value={sourceFilter}
               onChange={(e) => setSourceFilter(e.target.value)}
               aria-label="Filter by source"
-              className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#141517] focus:outline-none"
+              className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-[#1E2633] focus:outline-none"
             >
               <option value="all">All sources</option>
               {LEAD_SOURCES.map((src) => (
@@ -191,7 +191,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                 agingOnly
                   ? 'bg-red-600 text-white'
-                  : 'bg-white text-[#141517] hover:bg-[#F6F4EE]'
+                  : 'bg-white text-[#1E2633] hover:bg-[#F3F6FB]'
               }`}
             >
               <AlertTriangle className="h-3.5 w-3.5" />
@@ -203,9 +203,9 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
         <button
           type="button"
           onClick={() => onOpenNewLead('New')}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#141517] px-4 py-2 text-xs font-semibold text-white hover:bg-black"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
         >
-          <Plus className="h-3.5 w-3.5 text-[#F2CE5B]" />
+          <Plus className="h-3.5 w-3.5" />
           Add lead
         </button>
       </div>
@@ -234,28 +234,28 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
               onDrop={() => handleDrop(stage)}
               className={`flex w-[305px] shrink-0 flex-col rounded-[22px] p-2.5 transition-colors ${
                 isDropTarget
-                  ? 'bg-[#F1B4DF]/45 ring-2 ring-[#141517]'
-                  : 'bg-[#ECE9E0]/85'
+                  ? 'bg-[#DBEAFE]/45 ring-2 ring-[#1E2633]'
+                  : 'bg-[#E6ECF5]/85'
               }`}
             >
               {/* Column Header */}
               <div className="mb-2 flex items-center justify-between px-1.5 py-1.5">
                 <div className="flex items-center gap-2">
                   <span className={`h-2.5 w-2.5 rounded-full ${style.dot}`} />
-                  <h3 className="text-xs font-bold text-[#141517]">{stage}</h3>
+                  <h3 className="text-xs font-bold text-[#1E2633]">{stage}</h3>
                   <span className={`rounded-full px-2 py-0.5 tabular-nums text-[11px] font-bold ${style.badge}`}>
                     {cards.length}
                   </span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="tabular-nums text-xs font-semibold text-[#5A5851]">
+                  <span className="tabular-nums text-xs font-semibold text-[#475569]">
                     {formatMoney(colValue, true)}
                   </span>
                   <button
                     type="button"
                     onClick={() => onOpenNewLead(stage)}
                     title={`Add lead to ${stage}`}
-                    className="rounded-full p-1 text-[#5A5851] hover:bg-white hover:text-[#141517]"
+                    className="rounded-full p-1 text-[#475569] hover:bg-white hover:text-[#1E2633]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -293,7 +293,7 @@ export const KanbanView: React.FC<KanbanViewProps> = ({
                         className={`group cursor-pointer rounded-2xl p-3.5 transition-all ${
                           isAgingRed
                             ? 'bg-red-50 ring-2 ring-red-400'
-                            : 'bg-white hover:ring-2 hover:ring-[#141517]/15'
+                            : 'bg-white hover:ring-2 hover:ring-[#1E2633]/15'
                         } ${draggingId === l.id ? 'opacity-50' : ''}`}
                       >
                         {/* Aging Warning Banner */}
