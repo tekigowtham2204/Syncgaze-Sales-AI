@@ -16,6 +16,7 @@ import {
   normalizeDomain,
   profileAndEnrichCandidate,
   runSellbirdProspecting,
+  scoreProspectForSyncGaze,
   VERTICAL_OSM_FILTERS,
 } from './prospecting/engine.js';
 
@@ -916,6 +917,51 @@ app.post('/api/prospects/push-batch', (req, res) => {
 app.delete('/api/prospects/:id', (req, res) => {
   db.prepare('DELETE FROM prospects WHERE id = ?').run(req.params.id);
   res.json({ state: getBootstrapPayload() });
+});
+
+app.post('/api/prospects/rescore', (req, res) => {
+  const { targetOffer = 'all' } = req.body || {};
+  const rows = db.prepare('SELECT * FROM prospects').all();
+  const now = new Date().toISOString();
+  const freeMailRe = /@(gmail\.com|yahoo\.com|yahoo\.co\.in|hotmail\.com|outlook\.com|rediffmail\.com)$/i;
+
+  db.exec('BEGIN');
+  try {
+    for (const r of rows) {
+      const signals = JSON.parse(r.signals_json || '[]');
+      const techStack = JSON.parse(r.tech_stack_json || '[]');
+      const freeEmails = [];
+      if (r.email && freeMailRe.test(r.email)) {
+        freeEmails.push(r.email);
+        if (!signals.includes('FREE_EMAIL_ON_SITE')) signals.push('FREE_EMAIL_ON_SITE');
+      }
+      const scored = scoreProspectForSyncGaze({
+        signals,
+        techStack,
+        freeEmails,
+        hasPerson: Boolean(r.decision_maker_name),
+        emailStatus: r.email_status,
+        targetOffer,
+      });
+      db.prepare(`
+        UPDATE prospects
+        SET signals_json = ?, fit_score = ?, recommended_offer = ?, profile_summary = ?, updated_at = ?
+        WHERE id = ?
+      `).run(
+        JSON.stringify(signals),
+        scored.fit_score,
+        scored.recommended_offer,
+        scored.profile_summary,
+        now,
+        r.id
+      );
+    }
+    db.exec('COMMIT');
+    res.json({ rescored: rows.length, state: getBootstrapPayload() });
+  } catch (err) {
+    db.exec('ROLLBACK');
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Serve built frontend in production

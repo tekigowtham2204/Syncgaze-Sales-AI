@@ -41,7 +41,7 @@ import { TeamModal } from './components/TeamModal';
 type NavSection = 'kanban' | 'log' | 'dashboard' | 'projections' | 'finder';
 
 const NAV_ITEMS: Array<{ id: NavSection; label: string; shortLabel: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { id: 'finder', label: 'Lead Finder (Sellbird)', shortLabel: 'Finder', icon: Compass },
+  { id: 'finder', label: 'Lead Finder', shortLabel: 'Finder', icon: Compass },
   { id: 'kanban', label: 'Kanban Pipeline', shortLabel: 'Pipeline', icon: Kanban },
   { id: 'log', label: 'Lead Log', shortLabel: 'Leads', icon: Table2 },
   { id: 'dashboard', label: 'Sales Visibility', shortLabel: 'Dashboard', icon: BarChart3 },
@@ -200,7 +200,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen bg-[#F4F6F9] text-slate-900">
       {/* Desktop Dark Navy Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col justify-between bg-[#0B1220] text-slate-200 lg:flex">
+      <aside className="hidden w-56 shrink-0 flex-col justify-between bg-[#0B1220] text-slate-200 lg:flex">
         <div>
           <div className="border-b border-slate-800/80 px-5 py-5">
             <div className="flex items-center gap-2.5">
@@ -303,7 +303,7 @@ export default function App() {
                 {activeNavMeta.label}
               </h2>
               <p className="hidden text-xs text-slate-500 sm:block">
-                Single-Source-of-Truth Database · {state.leads.length} Active Leads
+                {state.leads.length} active pipeline leads · {state.prospects?.length || 0} discovered prospects
               </p>
             </div>
           </div>
@@ -362,7 +362,7 @@ export default function App() {
           {activeNav === 'finder' && (
             <LeadFinderView
               prospects={state.prospects || []}
-              campaigns={state.prospectCampaigns || []}
+              leads={state.leads}
               setters={state.setters}
               closers={state.closers}
               onRunProspecting={async (payload) => {
@@ -391,6 +391,7 @@ export default function App() {
                 const res = await api.deleteProspect(id);
                 setState(res.state);
               }}
+              onOpenLead={(lead) => setLeadModal({ open: true, lead })}
               onOpenKanban={() => setActiveNav('kanban')}
             />
           )}

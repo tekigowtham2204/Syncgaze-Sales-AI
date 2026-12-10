@@ -499,6 +499,86 @@ async function checkDomainMx(domain) {
   }
 }
 
+export function scoreProspectForSyncGaze({
+  signals = [],
+  techStack = [],
+  freeEmails = [],
+  hasPerson = false,
+  emailStatus = 'unverified',
+  targetOffer = 'all',
+}) {
+  // 1. SyncGaze Workspace Suite (Mail, Forms, Contacts)
+  let workspaceScore = 0;
+  if (signals.includes('FREE_EMAIL_ON_SITE')) workspaceScore += 42;
+  if (signals.includes('NO_INTAKE_FORMS')) workspaceScore += 18;
+  if (signals.includes('NO_ONLINE_BOOKING')) workspaceScore += 10;
+  if (signals.includes('LEGACY_CMS_SITE') && signals.includes('FREE_EMAIL_ON_SITE')) workspaceScore += 10;
+
+  // 2. Custom SaaS, Dashboards & Web/Mobile Apps
+  let customSaasScore = 0;
+  if (signals.includes('STARTUP_GROWTH_SIGNAL')) customSaasScore += 35;
+  if (signals.includes('ACTIVE_CAREERS_PAGE')) customSaasScore += 28;
+  if (signals.includes('LEGACY_CMS_SITE')) customSaasScore += 22;
+  if (signals.includes('NO_SCHEMA_MARKUP')) customSaasScore += 8;
+
+  // 3. AI Agents & Workflow Automation
+  let aiAgentScore = 0;
+  const runningAds = signals.includes('RUNNING_GOOGLE_ADS') || signals.includes('RUNNING_META_ADS');
+  if (runningAds) aiAgentScore += 42;
+  if (signals.includes('NO_AI_OR_CHAT_WIDGET')) aiAgentScore += runningAds ? 22 : 12;
+  if (signals.includes('NO_ONLINE_BOOKING')) aiAgentScore += runningAds ? 15 : 8;
+
+  let recommendedOffer = 'Custom SaaS & Apps';
+  let bestOfferScore = customSaasScore;
+
+  if (workspaceScore > customSaasScore && workspaceScore > aiAgentScore) {
+    recommendedOffer = 'SyncGaze Workspace Suite';
+    bestOfferScore = workspaceScore;
+  } else if (aiAgentScore > customSaasScore && aiAgentScore > workspaceScore) {
+    recommendedOffer = 'AI Agents & Automation';
+    bestOfferScore = aiAgentScore;
+  } else if (aiAgentScore === customSaasScore && runningAds) {
+    recommendedOffer = 'AI Agents & Automation';
+    bestOfferScore = aiAgentScore;
+  }
+
+  if (targetOffer === 'workspace') {
+    recommendedOffer = 'SyncGaze Workspace Suite';
+    bestOfferScore = workspaceScore;
+  } else if (targetOffer === 'saas') {
+    recommendedOffer = 'Custom SaaS & Apps';
+    bestOfferScore = customSaasScore;
+  } else if (targetOffer === 'ai') {
+    recommendedOffer = 'AI Agents & Automation';
+    bestOfferScore = aiAgentScore;
+  }
+
+  const fitScore = Math.min(
+    100,
+    20 +
+      bestOfferScore +
+      (hasPerson ? 15 : 0) +
+      (emailStatus === 'published' ? 15 : emailStatus === 'guess' ? 5 : 0)
+  );
+
+  const summaryParts = [];
+  if (signals.includes('FREE_EMAIL_ON_SITE')) {
+    summaryParts.push(freeEmails[0] ? `Uses free email (${freeEmails[0]})` : 'Uses free consumer email on site');
+  }
+  if (runningAds) summaryParts.push('Actively running paid ads');
+  if (signals.includes('NO_ONLINE_BOOKING')) summaryParts.push('No online booking widget');
+  if (signals.includes('NO_AI_OR_CHAT_WIDGET')) summaryParts.push('No live chat / AI assistant');
+  if (signals.includes('ACTIVE_CAREERS_PAGE')) summaryParts.push('Active hiring / careers page');
+  if (signals.includes('STARTUP_GROWTH_SIGNAL')) summaryParts.push('Startup / funding signals');
+  if (techStack.length > 0) summaryParts.push(`Stack: ${techStack.slice(0, 4).join(', ')}`);
+
+  return {
+    fit_score: fitScore,
+    recommended_offer: recommendedOffer,
+    profile_summary: summaryParts.join(' · ') || 'Live website profiled',
+  };
+}
+
 export async function profileAndEnrichCandidate(candidate, targetOffer = 'all') {
   const base = candidate.website_url.replace(/\/+$/, '');
   const home = await fetchPublicText(base, 8500);
@@ -570,44 +650,6 @@ export async function profileAndEnrichCandidate(candidate, targetOffer = 'all') 
     signals.push('NO_SCHEMA_MARKUP');
   }
 
-  // Score fit against SyncGaze's offerings
-  let workspaceScore = 0;
-  if (signals.includes('FREE_EMAIL_ON_SITE')) workspaceScore += 35;
-  if (signals.includes('NO_INTAKE_FORMS')) workspaceScore += 20;
-  if (signals.includes('NO_ONLINE_BOOKING')) workspaceScore += 15;
-
-  let customSaasScore = 0;
-  if (signals.includes('ACTIVE_CAREERS_PAGE')) customSaasScore += 28;
-  if (signals.includes('STARTUP_GROWTH_SIGNAL')) customSaasScore += 30;
-  if (signals.includes('LEGACY_CMS_SITE')) customSaasScore += 20;
-  if (signals.includes('NO_SCHEMA_MARKUP')) customSaasScore += 10;
-
-  let aiAgentScore = 0;
-  if (signals.includes('RUNNING_GOOGLE_ADS') || signals.includes('RUNNING_META_ADS')) aiAgentScore += 35;
-  if (signals.includes('NO_AI_OR_CHAT_WIDGET')) aiAgentScore += 25;
-  if (signals.includes('NO_ONLINE_BOOKING')) aiAgentScore += 15;
-
-  let recommendedOffer = 'Custom SaaS & Apps';
-  let bestOfferScore = customSaasScore;
-  if (workspaceScore >= customSaasScore && workspaceScore >= aiAgentScore) {
-    recommendedOffer = 'SyncGaze Workspace Suite';
-    bestOfferScore = workspaceScore;
-  } else if (aiAgentScore >= customSaasScore && aiAgentScore >= workspaceScore) {
-    recommendedOffer = 'AI Agents & Automation';
-    bestOfferScore = aiAgentScore;
-  }
-
-  if (targetOffer === 'workspace') {
-    recommendedOffer = 'SyncGaze Workspace Suite';
-    bestOfferScore = workspaceScore;
-  } else if (targetOffer === 'saas') {
-    recommendedOffer = 'Custom SaaS & Apps';
-    bestOfferScore = customSaasScore;
-  } else if (targetOffer === 'ai') {
-    recommendedOffer = 'AI Agents & Automation';
-    bestOfferScore = aiAgentScore;
-  }
-
   // Decision-maker enrichment & email verification
   const people = extractPeopleFromHtml(combinedHtml);
   const topPerson = people[0] || null;
@@ -619,6 +661,10 @@ export async function profileAndEnrichCandidate(candidate, targetOffer = 'all') 
 
   if (chosenEmail) {
     emailStatus = hasMx ? 'published' : 'no-mx';
+    if (!signals.includes('FREE_EMAIL_ON_SITE') && FREE_MAIL_RE.test(chosenEmail)) {
+      signals.push('FREE_EMAIL_ON_SITE');
+      freeEmails.push(chosenEmail);
+    }
   } else if (topPerson && hasMx) {
     const parts = topPerson.name.toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/);
     if (parts.length >= 2) {
@@ -630,23 +676,14 @@ export async function profileAndEnrichCandidate(candidate, targetOffer = 'all') 
     emailStatus = 'guess';
   }
 
-  const fitScore = Math.min(
-    100,
-    25 +
-      bestOfferScore +
-      (topPerson ? 15 : 0) +
-      (emailStatus === 'published' ? 15 : emailStatus === 'guess' ? 5 : 0)
-  );
-
-  const summaryParts = [];
-  if (signals.includes('FREE_EMAIL_ON_SITE')) summaryParts.push(`Uses free email (${freeEmails[0]})`);
-  if (signals.includes('RUNNING_GOOGLE_ADS') || signals.includes('RUNNING_META_ADS'))
-    summaryParts.push('Actively running paid ads');
-  if (signals.includes('NO_ONLINE_BOOKING')) summaryParts.push('No online booking widget');
-  if (signals.includes('NO_AI_OR_CHAT_WIDGET')) summaryParts.push('No live chat / AI assistant');
-  if (signals.includes('ACTIVE_CAREERS_PAGE')) summaryParts.push('Active hiring/careers page');
-  if (signals.includes('STARTUP_GROWTH_SIGNAL')) summaryParts.push('Startup / funding signals');
-  if (techStack.length > 0) summaryParts.push(`Stack: ${techStack.slice(0, 4).join(', ')}`);
+  const scored = scoreProspectForSyncGaze({
+    signals,
+    techStack,
+    freeEmails,
+    hasPerson: Boolean(topPerson),
+    emailStatus,
+    targetOffer,
+  });
 
   return {
     company_name: candidate.company_name,
@@ -656,15 +693,15 @@ export async function profileAndEnrichCandidate(candidate, targetOffer = 'all') 
     city: candidate.city || '',
     category: candidate.category || '',
     discovery_source: candidate.discovery_source || 'Sellbird - OSM',
-    fit_score: fitScore,
-    recommended_offer: recommendedOffer,
+    fit_score: scored.fit_score,
+    recommended_offer: scored.recommended_offer,
     signals,
     tech_stack: techStack,
     decision_maker_name: topPerson ? topPerson.name : '',
     decision_maker_title: topPerson ? topPerson.title : '',
     email: chosenEmail,
     email_status: emailStatus,
-    profile_summary: summaryParts.join(' · ') || 'Live website profiled',
+    profile_summary: scored.profile_summary,
   };
 }
 
