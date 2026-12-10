@@ -521,7 +521,7 @@ export const LeadLogView: React.FC<LeadLogViewProps> = ({
                     {l.date_paid_in_full ? l.date_paid_in_full.slice(0, 10) : '—'}
                   </td>
                   <td className="whitespace-nowrap px-3.5 py-2.5 text-right font-mono text-red-600">
-                    {l.refund_amount > 0 ? formatMoney(l.refund_amount) : '$0'}
+                    {l.refund_amount > 0 ? formatMoney(l.refund_amount) : '₹0'}
                   </td>
                   <td className="whitespace-nowrap px-3.5 py-2.5 text-right font-mono text-slate-700">
                     {l.commission_pct}%

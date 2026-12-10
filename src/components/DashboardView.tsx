@@ -1196,7 +1196,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748B' }} />
                     <YAxis
                       tick={{ fontSize: 11, fill: '#64748B' }}
-                      tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
+                      tickFormatter={(v) => formatMoney(v, true)}
                     />
                     <Tooltip formatter={(val: number) => formatMoney(val)} />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
@@ -1699,7 +1699,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748B' }} />
                     <YAxis
                       tick={{ fontSize: 11, fill: '#64748B' }}
-                      tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
+                      tickFormatter={(v) => formatMoney(v, true)}
                     />
                     <Tooltip formatter={(val: number) => formatMoney(val)} />
                     <Legend wrapperStyle={{ fontSize: 12 }} />

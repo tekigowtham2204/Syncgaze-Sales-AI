@@ -708,9 +708,9 @@ function upsertProspectRecord(item, campaignId) {
 }
 
 function defaultDealValueForOffer(offer) {
-  if (offer === 'SyncGaze Workspace Suite') return 1200;
-  if (offer === 'AI Agents & Automation') return 3500;
-  return 6000;
+  if (offer === 'SyncGaze Workspace Suite') return 25000;
+  if (offer === 'AI Agents & Automation') return 75000;
+  return 150000;
 }
 
 function pushProspectToLeads(prospect, { setterId, closerId, dealValue }) {

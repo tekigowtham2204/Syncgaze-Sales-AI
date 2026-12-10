@@ -272,7 +272,7 @@ export const ProjectionView: React.FC<ProjectionViewProps> = ({
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-slate-600">
-              Average Deal Size ($)
+              Average Deal Size (₹)
             </label>
             {draft.mode === 'historical' ? (
               <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm font-bold text-slate-900">
@@ -520,7 +520,7 @@ export const ProjectionView: React.FC<ProjectionViewProps> = ({
             <BarChart data={chartData} margin={{ top: 16, right: 20, left: 10, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis dataKey="scenario" tick={{ fontSize: 12, fill: '#334155', fontWeight: 600 }} />
-              <YAxis tick={{ fontSize: 11, fill: '#64748b' }} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
+              <YAxis tick={{ fontSize: 11, fill: '#64748b' }} tickFormatter={(v) => formatMoney(v, true)} />
               <Tooltip formatter={(val: number) => formatMoney(val)} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
               {projection.revenueGoal > 0 && (

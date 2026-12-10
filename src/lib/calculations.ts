@@ -113,17 +113,16 @@ export function formatPct(val: number | null, decimals = 1): string {
 
 export function formatMoney(val: number | null, compact = false): string {
   if (val === null || !Number.isFinite(val)) return 'N/A';
-  if (compact && Math.abs(val) >= 1000) {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      notation: 'compact',
-      maximumFractionDigits: 1,
-    }).format(val);
+  if (compact) {
+    const abs = Math.abs(val);
+    const sign = val < 0 ? '-' : '';
+    if (abs >= 10000000) return `${sign}₹${(abs / 10000000).toFixed(1).replace(/\.0$/, '')}Cr`;
+    if (abs >= 100000) return `${sign}₹${(abs / 100000).toFixed(1).replace(/\.0$/, '')}L`;
+    if (abs >= 1000) return `${sign}₹${(abs / 1000).toFixed(1).replace(/\.0$/, '')}k`;
   }
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-IN', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'INR',
     maximumFractionDigits: 0,
   }).format(val);
 }
@@ -275,7 +274,7 @@ export function detectRevenueLeaks(leads: EnrichedLead[]): RevenueLeak[] {
         leadName: l.lead_name,
         company: l.company,
         ownerSummary,
-        detail: `Deposit paid ${l.daysSinceDeposit} days ago; $${l.outstandingBalance.toLocaleString()} still unpaid`,
+        detail: `Deposit paid ${l.daysSinceDeposit} days ago; ₹${l.outstandingBalance.toLocaleString('en-IN')} still unpaid`,
         atRiskValue: l.outstandingBalance || l.total_deal_value,
       });
     }
@@ -339,7 +338,7 @@ export function detectRevenueLeaks(leads: EnrichedLead[]): RevenueLeak[] {
         leadName: l.lead_name,
         company: l.company,
         ownerSummary,
-        detail: `Won deal has $${l.outstandingBalance.toLocaleString()} uncollected balance`,
+        detail: `Won deal has ₹${l.outstandingBalance.toLocaleString('en-IN')} uncollected balance`,
         atRiskValue: l.outstandingBalance,
       });
     }

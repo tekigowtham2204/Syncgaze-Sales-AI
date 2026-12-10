@@ -57,7 +57,7 @@ export function seedDatabase({ force = false } = {}) {
   if (goalCount === 0) {
     db.prepare(
       'INSERT INTO revenue_goals (id, month_key, target_revenue, updated_at) VALUES (?, ?, ?, ?)'
-    ).run(`goal-${currentMonthKey()}`, currentMonthKey(), 50000, now);
+    ).run(`goal-${currentMonthKey()}`, currentMonthKey(), 500000, now);
   }
 
   const forecastCount = db.prepare("SELECT COUNT(*) as c FROM forecast_settings WHERE id = 'default'").get().c;
@@ -71,7 +71,7 @@ export function seedDatabase({ force = false } = {}) {
         updated_at
       ) VALUES (
         'default', 'historical', NULL,
-        75, 80, 30, 5000, 85,
+        75, 80, 30, 75000, 85,
         60, 65, 20, 70,
         88, 90, 42, 95,
         ?

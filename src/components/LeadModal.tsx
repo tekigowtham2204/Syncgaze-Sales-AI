@@ -663,7 +663,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
 
             <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Total Deal Value ($)</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">Total Deal Value (₹)</label>
                 <input
                   type="number"
                   min="0"
@@ -674,7 +674,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Deposit Amount ($)</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">Deposit Amount (₹)</label>
                 <input
                   type="number"
                   min="0"
@@ -694,7 +694,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Cash Collected ($)</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">Cash Collected (₹)</label>
                 <input
                   type="number"
                   min="0"
@@ -715,7 +715,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-700">Refund / Clawback ($)</label>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">Refund / Clawback (₹)</label>
                 <input
                   type="number"
                   min="0"
@@ -809,7 +809,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({
                     type="number"
                     min="1"
                     step="50"
-                    placeholder="Amount ($)"
+                    placeholder="Amount (₹)"
                     value={payAmount}
                     onChange={(e) => setPayAmount(e.target.value)}
                     className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs"
