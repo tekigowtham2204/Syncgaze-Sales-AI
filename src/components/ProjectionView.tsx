@@ -75,46 +75,46 @@ export const ProjectionView: React.FC<ProjectionViewProps> = ({
   );
 
   return (
-    <div className="space-y-6 pb-8">
+    <div className="space-y-5 pb-8">
       {/* Header & Mode Switch */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-white p-5">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-            <TrendingUp className="h-5 w-5 text-blue-600" /> Dynamic Revenue Projection Engine
+          <h2 className="flex items-center gap-2 text-lg font-bold text-[#141517]">
+            <TrendingUp className="h-5 w-5 text-[#141517]" /> Revenue projection engine
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-[#6E6C65]">
             Forecasts month-end booked revenue vs. actual cash collected from active pipeline, scheduled calls, and unpaid balances.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           {savedNotice && (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#15803D]">
               <CheckCircle2 className="h-3.5 w-3.5" /> Saved
             </span>
           )}
-          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 text-xs">
+          <div className="inline-flex rounded-full bg-[#ECE9E0] p-1 text-xs">
             <button
               type="button"
               onClick={() => persistSettings({ ...draft, mode: 'historical' })}
-              className={`rounded-lg px-3.5 py-1.5 font-semibold transition-colors ${
+              className={`rounded-full px-4 py-1.5 font-semibold transition-colors ${
                 draft.mode === 'historical'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#141517] text-white'
+                  : 'text-[#5A5851] hover:text-[#141517]'
               }`}
             >
-              Historical Rates
+              Historical rates
             </button>
             <button
               type="button"
               onClick={() => persistSettings({ ...draft, mode: 'manual' })}
-              className={`rounded-lg px-3.5 py-1.5 font-semibold transition-colors ${
+              className={`rounded-full px-4 py-1.5 font-semibold transition-colors ${
                 draft.mode === 'manual'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#F1B4DF] text-[#141517]'
+                  : 'text-[#5A5851] hover:text-[#141517]'
               }`}
             >
-              Manual Assumptions
+              Manual assumptions
             </button>
           </div>
         </div>
@@ -427,87 +427,74 @@ export const ProjectionView: React.FC<ProjectionViewProps> = ({
         {projection.scenarios.map((sc) => {
           const isExpected = sc.key === 'expected';
           const isBest = sc.key === 'best';
+          const cardBg = isExpected
+            ? 'bg-[#F1B4DF]'
+            : isBest
+              ? 'bg-[#AEC574]'
+              : 'bg-[#F2CE5B]';
           return (
             <div
               key={sc.key}
-              className={`rounded-2xl border p-5 shadow-2xs ${
-                isExpected
-                  ? 'border-blue-300 bg-white ring-2 ring-blue-600/10'
-                  : isBest
-                    ? 'border-emerald-200 bg-white'
-                    : 'border-amber-200 bg-white'
-              }`}
+              className={`rounded-[24px] p-5 text-[#141517] ${cardBg}`}
             >
               <div className="flex items-center justify-between">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
-                    isExpected
-                      ? 'bg-blue-50 text-blue-700'
-                      : isBest
-                        ? 'bg-emerald-50 text-emerald-700'
-                        : 'bg-amber-50 text-amber-800'
-                  }`}
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#141517] px-3 py-1 text-xs font-bold text-white">
+                  <Sparkles className="h-3.5 w-3.5 text-[#F2CE5B]" />
                   {sc.label}
                 </span>
-                <span className="font-mono text-xs text-slate-500">
+                <span className="font-mono text-[11px] font-semibold text-[#141517]/75">
                   {sc.showRatePct.toFixed(0)}% Show · {sc.offerRatePct.toFixed(0)}% Offer · {sc.closeRatePct.toFixed(0)}% Close
                 </span>
               </div>
 
-              <div className="mt-4 border-b border-slate-100 pb-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                  Projected Month-End Net Revenue (Cash)
+              <div className="mt-4 border-b border-black/10 pb-4">
+                <p className="text-xs font-semibold text-[#141517]/70">
+                  Projected month-end net cash
                 </p>
                 <div className="mt-1 flex items-baseline justify-between">
-                  <span className="font-mono text-3xl font-extrabold text-slate-900">
+                  <span className="tabular-nums text-3xl font-extrabold text-[#141517]">
                     {formatMoney(sc.projectedMonthEndRevenue)}
                   </span>
-                  <span
-                    className={`font-mono text-sm font-bold ${
-                      (sc.projectedGoalCompletionPct ?? 0) >= 100 ? 'text-emerald-600' : 'text-blue-600'
-                    }`}
-                  >
-                    {formatPct(sc.projectedGoalCompletionPct)} of Goal
+                  <span className="rounded-full bg-white/80 px-2.5 py-0.5 tabular-nums text-xs font-bold text-[#141517]">
+                    {formatPct(sc.projectedGoalCompletionPct)} goal
                   </span>
                 </div>
               </div>
 
-              <dl className="mt-4 space-y-2.5 text-xs">
+              <dl className="mt-4 space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <dt className="text-slate-500">Projected Total Sales (New)</dt>
-                  <dd className="font-mono font-bold text-slate-900">
+                  <dt className="text-[#141517]/75">Projected total sales</dt>
+                  <dd className="tabular-nums font-bold">
                     {sc.projectedTotalSales} (+{sc.projectedAdditionalSales})
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-slate-500">Projected Booked Deal Value</dt>
-                  <dd className="font-mono font-semibold text-blue-700">
+                  <dt className="text-[#141517]/75">Projected booked value</dt>
+                  <dd className="tabular-nums font-bold">
                     {formatMoney(sc.projectedBookedDealValue)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-slate-500">Projected Cash Collected</dt>
-                  <dd className="font-mono font-semibold text-emerald-700">
+                  <dt className="text-[#141517]/75">Projected cash collected</dt>
+                  <dd className="tabular-nums font-bold">
                     {formatMoney(sc.projectedCashCollected)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-slate-500">Projected Net Revenue</dt>
-                  <dd className="font-mono font-bold text-slate-900">
+                  <dt className="text-[#141517]/75">Projected net revenue</dt>
+                  <dd className="tabular-nums font-bold">
                     {formatMoney(sc.projectedNetRevenue)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-slate-500">Projected Commission Payout</dt>
-                  <dd className="font-mono font-semibold text-slate-700">
+                  <dt className="text-[#141517]/75">Projected commissions</dt>
+                  <dd className="tabular-nums font-semibold">
                     {formatMoney(sc.projectedCommissionPayout)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-slate-500">Assumed Collection Rate</dt>
-                  <dd className="font-mono text-slate-700">{sc.collectionRatePct.toFixed(1)}%</dd>
+                  <dt className="text-[#141517]/75">Collection rate</dt>
+                  <dd className="tabular-nums font-semibold">{sc.collectionRatePct.toFixed(1)}%</dd>
                 </div>
               </dl>
             </div>

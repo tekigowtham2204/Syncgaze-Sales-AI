@@ -224,16 +224,16 @@ export const LeadLogView: React.FC<LeadLogViewProps> = ({
   return (
     <div className="flex h-full flex-col gap-4">
       {/* Filter & Export Controls */}
-      <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
+      <div className="space-y-3 rounded-[22px] bg-[#ECE9E0] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative min-w-[240px] flex-1 sm:max-w-md">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6E6C65]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Global search across name, company, email, phone, notes..."
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-sm focus:border-blue-500 focus:bg-white focus:outline-none"
+              placeholder="Search across name, company, email, phone, notes..."
+              className="w-full rounded-full bg-white py-2 pr-3 pl-9 text-xs text-[#141517] placeholder:text-[#7B7870] focus:outline-none"
             />
           </div>
 
@@ -241,30 +241,30 @@ export const LeadLogView: React.FC<LeadLogViewProps> = ({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-[#141517] hover:bg-[#F6F4EE]"
             >
               <RotateCcw className="h-3.5 w-3.5" /> Reset
             </button>
             <button
               type="button"
               onClick={exportCsv}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-[#141517] hover:bg-[#F6F4EE]"
             >
-              <Download className="h-3.5 w-3.5" /> Export CSV
+              <Download className="h-3.5 w-3.5" /> CSV
             </button>
             <button
               type="button"
               onClick={exportExcel}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#AEC574] px-3.5 py-2 text-xs font-semibold text-[#141517] hover:opacity-90"
             >
-              <FileSpreadsheet className="h-3.5 w-3.5" /> Export Excel
+              <FileSpreadsheet className="h-3.5 w-3.5" /> Excel
             </button>
             <button
               type="button"
               onClick={onOpenNewLead}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#141517] px-4 py-2 text-xs font-semibold text-white hover:bg-black"
             >
-              <Plus className="h-3.5 w-3.5" /> Add Lead
+              <Plus className="h-3.5 w-3.5 text-[#F2CE5B]" /> Add lead
             </button>
           </div>
         </div>
@@ -374,11 +374,11 @@ export const LeadLogView: React.FC<LeadLogViewProps> = ({
       </div>
 
       {/* Scrollable Table with Sticky Header */}
-      <div className="flex-1 overflow-auto rounded-xl border border-slate-200 bg-white shadow-2xs">
+      <div className="flex-1 overflow-auto rounded-[24px] bg-white">
         <table className="min-w-max border-collapse text-left text-xs">
-          <thead className="sticky top-0 z-10 border-b border-slate-200 bg-slate-900 text-slate-200">
+          <thead className="sticky top-0 z-10 border-b border-[#ECE9E0] bg-[#141517] text-neutral-200">
             <tr>
-              <th className="sticky left-0 z-20 bg-slate-900 px-3 py-3 font-semibold">Edit</th>
+              <th className="sticky left-0 z-20 bg-[#141517] px-3 py-3 font-semibold">Edit</th>
               {COLUMNS.map((col) => (
                 <th
                   key={col.key}
